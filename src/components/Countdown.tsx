@@ -1,5 +1,6 @@
 import {useLocale} from "@/locales";
 import {useEffect, useState} from "react";
+import Confetti from "react-confetti";
 
 function TimeUnit({time, timeString,}: {time: number; timeString: string;}) {
   return (
@@ -17,13 +18,46 @@ function TimeUnit({time, timeString,}: {time: number; timeString: string;}) {
 export function Countdown() {
   const t = useLocale();
 
+  /**
+   * Konfetti!!! Drops confetti over the page 2 seconds after it loads.
+   *
+   * Kept off most of the year, but it is used every year: consider turning it
+   * on (true) for the day of D-Dagen or when the countdown ends.
+   *
+   * Note: the confetti is only rendered while the countdown is still running,
+   * so to show it on the fair day itself, <Confetti> also has to be added to
+   * the isOpen/isClosed returns below.
+   */
+  const enableConfettiDrop = false;
+
   const target = new Date("2027-10-14T10:00:00+02:00");
   const openTarget = new Date("2027-10-14T16:00:00+02:00");
 
+  const [viewport, setViewport] = useState({width: 0, height: 0});
+  const [showConfetti, setShowConfetti] = useState(false);
   const [days, setDays] = useState(0);
   const [hours, setHours] = useState(0);
   const [minutes, setMinutes] = useState(0);
   const [seconds, setSeconds] = useState(0);
+
+  useEffect(() => {
+    const updateViewport = () => {
+      setViewport({width: window.innerWidth, height: window.innerHeight});
+    };
+
+    updateViewport();
+    window.addEventListener("resize", updateViewport);
+
+    return () => window.removeEventListener("resize", updateViewport);
+  }, []);
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setShowConfetti(true);
+    }, 2000);
+
+    return () => clearTimeout(timeout);
+  }, []);
 
   useEffect(() => {
     const updateCountdown = () => {
@@ -86,6 +120,22 @@ export function Countdown() {
 
   return (
     <div className="hover:cursor-default flex items-center justify-center">
+      {enableConfettiDrop && showConfetti && viewport.width > 0 && (
+        <Confetti
+          width={viewport.width}
+          height={viewport.height}
+          recycle={false}
+          numberOfPieces={500}
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            pointerEvents: "none",
+            zIndex: 50,
+          }}
+        />
+      )}
+
       <TimeUnit time={days} timeString={t.home.countDown.days} />
 
       <div className="mx-6 h-14 w-[3px] bg-cerise" />
