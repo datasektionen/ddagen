@@ -38,3 +38,16 @@ users:
     hive_tags:
       - id: personal_email
         content: pelle@gmail.com
+
+# Hive permissions, used by the site to decide who is an admin.
+# turetek is an admin, pelle is a regular user.
+hive:
+  groups:
+    - name: D-Dagen
+      id: ddagen
+      domain: example.com
+      members:
+        - turetek
+      permissions:
+        - id: admin
+          scope: null

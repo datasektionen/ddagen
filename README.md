@@ -45,7 +45,7 @@ PLS_URL=true
 If you want to mock the SSO login nyckeln-i-lådan:
 
 ```bash
-docker run -it --rm --name nyckeln -v ./config.yaml:/config.yaml -e CONFIG_FILE=/config.yaml -p 701:7001 -p 7002:7002 -p 7003:7003 -p 7004:7004 ghcr.io/datasektionen/nyckeln-under-dorrmattan
+docker run -it --rm --name nyckeln -v ./config.yaml:/config.yaml -e CONFIG_FILE=/config.yaml -p 7001:7001 -p 7002:7002 -p 7003:7003 -p 7004:7004 ghcr.io/datasektionen/nyckeln-under-dorrmattan
 ```
 
 Install npm dependencies:

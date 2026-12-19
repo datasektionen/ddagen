@@ -33,6 +33,11 @@ PORT={{ env "NOMAD_PORT_http" }}
 DATABASE_URL=postgres://ddagen-dev:{{ .db_password }}@postgres.dsekt.internal:5432/ddagen-dev
 LOGIN_API_KEY={{ .login_api_key }}
 SPAM_API_KEY={{ .spam_api_key }}
+OIDC_PROVIDER={{ .oidc_provider }}
+OIDC_ID={{ .oidc_id }}
+OIDC_SECRET={{ .oidc_secret }}
+APP_URL={{ .app_url }}
+JWT_SECRET={{ .jwt_secret }}
 {{ end }}
 NODE_ENV=production
 PLS_URL=http://pls.nomad.dsekt.internal
