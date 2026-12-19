@@ -35,11 +35,11 @@ export default {
     sokButton: "Apply to D-Dagen",
     stats: [
       {
-        value: "90+",
+        value: "85",
         type: "Exhibitors last year"
       },
       {
-        value: "4000+",
+        value: "3200+",
         type: "Visitors"
       },
       {
