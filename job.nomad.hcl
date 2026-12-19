@@ -33,15 +33,15 @@ PORT={{ env "NOMAD_PORT_http" }}
 DATABASE_URL=postgres://ddagen:{{ .db_password }}@postgres.dsekt.internal:5432/ddagen
 LOGIN_API_KEY={{ .login_api_key }}
 SPAM_API_KEY={{ .spam_api_key }}
-JWT_SECRET={{ .jwt_secret }}
 OIDC_SECRET={{ .oidc_secret }}
 OIDC_ID={{ .oidc_id }}
+APP_URL={{ .app_url }}
+JWT_SECRET={{ .jwt_secret }}
 {{ end }}
 NODE_ENV=production
 PLS_URL=http://pls.nomad.dsekt.internal
-SPAM_URL=https://spam.datasektionen.se/api/legacy/sendmail
-APP_URL=https://ddagen.se
 OIDC_PROVIDER=https://sso.datasektionen.se/op
+SPAM_URL=https://spam.datasektionen.se/api/legacy/sendmail
 ENV
         destination = "local/.env"
         env         = true
