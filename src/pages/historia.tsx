@@ -112,8 +112,8 @@ export default function Years() {
     {
       year: 2026,
       pgImage: "/img/historia/pg2026.jpg",
-      nrOfCompanies: "???",
-      nrOfVisitors: "????",
+      nrOfCompanies: "85",
+      nrOfVisitors: "≈3200",
       dda: "Didzis Urtans & Oliver Zhou",
       text: t.history.text2026
     },

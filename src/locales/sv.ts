@@ -35,11 +35,11 @@ export default {
     sokButton: "Sök till D-Dagen",
     stats: [
       {
-        value: "90+",
+        value: "85",
         type: "Utställare förra året"
       },
       {
-        value: "4000+",
+        value: "3200+",
         type: "Deltagare"
       },
       {
